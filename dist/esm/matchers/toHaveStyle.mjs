@@ -1,4 +1,4 @@
-import { toHaveStyle } from "@testing-library/jest-dom/matchers";
+import { toHaveStyle as toHaveStyle$1 } from "@testing-library/jest-dom/matchers";
 // src/matchers/toHaveStyle.ts
 const COLOR_PROPERTIES = [
 	"color",
@@ -37,7 +37,7 @@ const COLOR_MAP = {
 	olive: "rgb(128, 128, 0)",
 	brown: "rgb(165, 42, 42)"
 };
-const baseToHaveStyle = toHaveStyle;
+const baseToHaveStyle = toHaveStyle$1;
 function parseStyleString(css) {
 	const result = {};
 	css.split(";").forEach((declaration) => {
@@ -48,7 +48,7 @@ function parseStyleString(css) {
 	});
 	return result;
 }
-function toHaveStyle$1(element, expected) {
+function toHaveStyle(element, expected) {
 	const transformed = typeof expected === "string" ? parseStyleString(expected) : { ...expected };
 	for (const prop of COLOR_PROPERTIES) {
 		const val = transformed[prop];
@@ -57,4 +57,4 @@ function toHaveStyle$1(element, expected) {
 	}
 	return baseToHaveStyle.call(this, element, transformed);
 }
-export { toHaveStyle$1 as toHaveStyle };
+export { toHaveStyle };
